@@ -1,0 +1,29 @@
+{
+  "_note": "What TAKAMA agents may never read, and what a project's agents may read besides their own project. Paths are relative to the home folder and compared without regard to letter case. Agents cannot write this file. After editing it, stop TAKAMA and start it again: agents are then rebuilt under the new lists.",
+  "private": [
+    "Me",
+    "Journal",
+    "Inbox",
+    "Archive",
+    "Scratch",
+    "Areas/Career",
+    "Areas/Career.md",
+    "Sources/ChatGPT Projects",
+    "Sources/Claude Export",
+    "Sources/Conversations",
+    "Sources/Documents",
+    "Sources/Events",
+    "Sources/Portfolio",
+    "Operations/Calendar.md"
+  ],
+  "shared": [
+    "Operations/Personas",
+    "Skills",
+    "Areas/Design System"
+  ],
+  "taste": [],
+  "rules": [
+    "AGENTS.md",
+    "SECURITY.md"
+  ]
+}

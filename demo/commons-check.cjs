@@ -1,0 +1,91 @@
+// Checks the Commons in a real browser, on the disposable demo.
+// From the folder with start.py: NODE_PATH=<playwright> PYTHON_BIN=<python> node demo/commons-check.cjs
+const assert=require('node:assert/strict')
+const {check}=require('./check_kit.cjs')
+
+check({},async({page,call,until})=>{
+  const table=()=>call('explore',{commons:{}})
+  await page.getByRole('button',{name:'Explore',exact:true}).click()
+  const commons=page.getByRole('region',{name:'Open Studio'}), panel=page.locator('.commons-panel'), card=t=>page.locator('.commons-card',{hasText:t})
+  await card('One light is enough').waitFor()
+  assert.equal(await page.locator('.commons-card').count(),(await table()).pieces.length)
+  // A line across two projects
+  await card('What one light sounds like').click()
+  const lit=await page.locator('.commons-card.in b').allTextContents()
+  assert.deepEqual(lit.sort(),['A crossing has four beats','One light is enough','What one light sounds like'])
+  assert.equal(await page.locator('.commons-lines path.in').count(),2)
+  // The piece stays beside the panel
+  const spot=await card('What one light sounds like').boundingBox(), side=await panel.boundingBox()
+  assert.ok(spot.x>0&&spot.x+spot.width<side.x&&spot.y>100&&spot.y+spot.height<900,JSON.stringify(spot))
+  // Settling a difference with a reason
+  await panel.getByPlaceholder('Why? (optional)').fill('We cross as a person')
+  await panel.getByRole('button',{name:'Side with Salt Flats'}).click()
+  await panel.getByText('You sided with writer. “We cross as a person”').waitFor()
+  let piece=(await table()).pieces.find(p=>p.title==='What one light sounds like')
+  assert.deepEqual([piece.replies[0].settled,piece.replies[0].reason],['reply','We cross as a person'])
+  assert.equal(await card('What one light sounds like').locator('em').count(),0)
+  // Drafts survive, and differing needs words
+  const write=panel.locator('textarea')
+  await panel.getByRole('radio',{name:'Differ'}).click()
+  await panel.getByRole('button',{name:'Send'}).click()
+  assert.equal((await table()).pieces.find(p=>p.id===piece.id).replies.length,1)
+  await write.fill('The rope is the only thing with weight.')
+  await card('One light is enough').click({force:true})
+  assert.equal(await write.inputValue(),'')
+  await card('What one light sounds like').click({force:true})
+  assert.equal(await write.inputValue(),'The rope is the only thing with weight.')
+  await write.press('Enter')
+  await panel.getByRole('button',{name:'Side with Mine'}).waitFor()
+  assert.equal(await write.inputValue(),'')
+  // Building on a piece
+  await panel.getByRole('button',{name:'Build on it'}).click()
+  const sheet=page.locator('#sheet')
+  await sheet.getByPlaceholder('Title').fill('A rope that breathes')
+  await sheet.getByPlaceholder('What did you notice, make or wonder?').fill('Both at once: the rope strains on the in-breath.')
+  await sheet.getByRole('button',{name:'Share'}).click()
+  await panel.getByRole('heading',{name:'A rope that breathes'}).waitFor()
+  piece=(await table()).pieces.find(p=>p.title==='A rope that breathes')
+  assert.deepEqual([piece.by,piece.from.length],['robin',1])
+  // Inviting someone to answer
+  await panel.getByRole('button',{name:'Invite'}).click()
+  const free=sheet.locator('.list-item:not([disabled])')
+  await free.first().waitFor()
+  await free.first().click()
+  const alone=sheet.getByRole('switch',{name:'Each answers alone first'})
+  assert.ok(await alone.isHidden())
+  if(await free.count()>1){
+    await free.nth(1).click()
+    assert.equal(await alone.getAttribute('aria-checked'),'true')
+  }
+  await sheet.getByRole('button',{name:'Invite',exact:true}).click()
+  await panel.getByText(/^Waiting for /).waitFor()
+  await panel.getByText('I would start from what is missing.',{exact:false}).first().waitFor({timeout:15000})
+  await until(async()=>await panel.getByText(/^Waiting for /).count()===0,'everyone answered')
+  // Closing the Commons to agents
+  await page.keyboard.press('Escape')
+  assert.ok(await panel.isHidden())
+  await commons.getByRole('switch',{name:'Open to agents'}).click()
+  await until(async()=>!(await table()).open,'closed')
+  await commons.getByRole('switch',{name:'Open to agents'}).click()
+  // Removing the middle of a line
+  const before=(await table()).pieces, mid=before.find(p=>p.title==='What one light sounds like')
+  await card('What one light sounds like').click()
+  await panel.getByRole('button',{name:'Remove this piece'}).click()
+  await sheet.getByRole('button',{name:'Remove',exact:true}).click()
+  await until(async()=>await card('What one light sounds like').count()===0,'removed')
+  piece=(await table()).pieces.find(p=>p.title==='A rope that breathes')
+  assert.deepEqual(piece.from,mid.from)
+  // Phone width
+  await page.setViewportSize({width:390,height:844})
+  await until(()=>page.locator('.commons-plane.narrow').count(),'narrow')
+  for(const b of await page.locator('.commons-card').evaluateAll(n=>n.map(x=>{
+    const r=x.getBoundingClientRect()
+    return [r.left,r.right]
+  })))assert.ok(b[0]>=0&&b[1]<=390,b)
+  await page.locator('.commons-card').first().click()
+  const box=await panel.boundingBox()
+  assert.deepEqual([box.x,box.width],[0,390])
+  assert.ok(await panel.getByRole('button',{name:'Close'}).isVisible())
+  for(const b of await panel.locator('button:visible').evaluateAll(n=>n.map(x=>x.getBoundingClientRect().right)))assert.ok(b<=390)
+  console.log('Commons: lines, settling, drafts, building, invitation, opening, removal and phone passed')
+})

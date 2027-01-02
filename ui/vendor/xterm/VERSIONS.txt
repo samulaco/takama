@@ -1,0 +1,13 @@
+Vendored 2026-08-28, pinned to exact npm-published tags (not "latest" going forward -- re-vendor deliberately if ever upgraded):
+
+  @xterm/xterm      6.0.0   https://www.npmjs.com/package/@xterm/xterm/v/6.0.0
+  @xterm/addon-fit  0.11.0  https://www.npmjs.com/package/@xterm/addon-fit/v/0.11.0
+
+Both MIT licensed -- see LICENSE-xterm.txt / LICENSE-addon-fit.txt in this
+directory (copied verbatim from the published packages).
+
+Files taken: the UMD `lib/*.js` build (not the .mjs ESM build) because
+the page loads everything via plain <script> tags, no module system or
+bundler. UMD attaches `Terminal` / `FitAddon` as globals on window, matching
+every other script in this project.
+

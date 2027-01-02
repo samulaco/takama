@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- The tab icon, and the app icon at 16 and 32 pixels: the same mark with a heavier ring, a wider gap and no margin. -->
+  <defs>
+    <radialGradient id="sky" cx=".3" cy=".1" r="1">
+      <stop stop-color="#1c2a44"/>
+      <stop offset=".6" stop-color="#0b1222"/>
+      <stop offset="1" stop-color="#05080f"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2=".7" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#b8dcfc"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="230" fill="url(#sky)"/>
+  <!-- the opening (aki): a ring with a gap, and one small light passing through it -->
+  <g transform="translate(496 540) scale(1.12) translate(-512 -512)">
+    <path d="M790.8 432.1A290 290 0 1 1 542.3 223.6" fill="none" stroke="url(#ring)" stroke-width="92" stroke-linecap="round"/>
+    <circle cx="751" cy="227" r="92" fill="#ffcc82"/>
+  </g>
+</svg>

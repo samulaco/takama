@@ -1,0 +1,38 @@
+/* -- editing a picture (picture.js) -- */
+.pic-desk { position:relative; height:100%; display:flex; }
+.pic-stage { flex:1; min-width:0; overflow:auto; display:grid; place-items:center; padding:14px; outline:none; scrollbar-width:thin; }
+.pic-board {
+  position:relative; flex:none; margin:auto; border-radius:4px; box-shadow:0 16px 50px var(--shade-60);
+  touch-action:none; overflow:hidden; cursor:crosshair;
+  background:conic-gradient(var(--white-8) 25%,var(--white-3) 0 50%,var(--white-8) 0 75%,var(--white-3) 0) 0 0/16px 16px; }
+.pic-board[data-tool=brush],.pic-board[data-tool=erase] { cursor:none; }
+.pic-view,.pic-mark { position:absolute; inset:0; width:100%; height:100%; display:block; }
+.pic-mark { pointer-events:none; animation:pic-glow 2.6s ease-in-out infinite alternate; }
+@keyframes pic-glow { from { opacity:.62; } to { opacity:1; } }
+.pic-ring { position:absolute; width:var(--d,20px); height:var(--d,20px); min-width:6px; min-height:6px; transform:translate(-50%,-50%); border-radius:50%;
+  border:1px solid #fff; box-shadow:0 0 0 1px var(--shade-53); pointer-events:none; }
+.pic-crop { position:absolute; border:1px solid #fff; box-shadow:0 0 0 9999px var(--shade-53); pointer-events:none; }
+.pic-side {
+  position:relative; flex:none; width:230px; margin:12px 12px 12px 0; padding:14px; border-radius:16px; display:grid;
+  gap:14px; align-content:start; overflow:auto; scrollbar-width:thin;
+}
+.pic-side h3 { font-size:13px; color:var(--soft); font-weight:520; }
+.pic-actions,.pic-colour { display:grid; gap:8px; }
+.pic-actions .pill { justify-content:flex-start; }
+.pic-slide { display:grid; grid-template-columns:70px minmax(0,1fr) 30px; align-items:center; gap:8px; font-size:13px; }
+.pic-slide output { text-align:right; font-variant-numeric:tabular-nums; }
+.pic-color { width:44px; height:28px; padding:0; border:1px solid var(--hair); border-radius:8px; background:none; }
+.pic-hint {
+  position:absolute; left:calc(50% - 121px); bottom:14px; transform:translateX(-50%); width:max-content;
+  max-width:calc(100% - 290px); padding:6px 16px; border-radius:20px; font-size:13px; color:var(--body);
+  pointer-events:none;
+}
+.pic-tools .tab[aria-pressed=true] { background:var(--lit); color:var(--on-lit); }
+.pic-redo > svg { transform:scaleX(-1); }
+@media (max-width:640px) {
+  .pic-desk { flex-direction:column; }
+  .pic-side { width:auto; margin:0 8px 8px; max-height:42%; padding:10px 12px; gap:10px; }
+  .pic-hint { display:none; }
+  .pic-stage { padding:8px; }
+}
+@media (prefers-reduced-motion:reduce) { .pic-mark { animation:none; } }

@@ -1,0 +1,19 @@
+{
+  "_note": "The owner's standing rules for what TAKAMA starts without an approval card: a PM in an open project, a worker under its PM, and a new project from a template. Everything else stays a card. The host enforces these; agents cannot write this file. Each automatic start or wake is noted on the activity line, so the owner can stop it.",
+  "no_card": [
+    "pm_in_open_project",
+    "worker_under_pm",
+    "project_from_template"
+  ],
+  "providers": [
+    "claude",
+    "codex",
+    "gemini"
+  ],
+  "caps": {
+    "live_agents": 8,
+    "live_per_project": 4,
+    "auto_starts_per_hour": 6
+  },
+  "_providers_note": "Brands that start or wake without a card. Hermes is left out: its turns there run outside TAKAMA's sandbox."
+}

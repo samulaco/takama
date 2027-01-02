@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TAKAMA Aki</title>
+<style>
+/* -- page: one 16:9 page per screen, every size in --u, a hundredth of the page's width -- */
+:root {
+  --u:min(1vw,1.7778vh);
+  --ink:#f3f6fb; --soft:#a9b2c0; --ice:#b8dcfc; --amber:#ffcc82; --hair:rgba(232,242,255,.16);
+  color-scheme:dark;
+}
+*,*::before,*::after { box-sizing:border-box; }
+html { background:#040507; scroll-snap-type:y mandatory; }
+body { margin:0; color:var(--ink); font:400 calc(1.35*var(--u))/1.5 "Mona Sans",system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
+section { min-height:100vh; display:grid; place-items:center; scroll-snap-align:start; overflow:hidden; background:radial-gradient(60% 70% at 62% 45%,#0c1424,#040507 75%); }
+.page { position:relative; width:calc(100*var(--u)); height:calc(56.25*var(--u)); padding:calc(5*var(--u)); }
+h1,h2,p,ul,dl,dd,figure { margin:0; padding:0; }
+h1 { font-size:calc(6.4*var(--u)); font-weight:560; line-height:1; letter-spacing:-.035em; }
+h2 { font-size:calc(3.1*var(--u)); font-weight:560; line-height:1.1; letter-spacing:-.025em; }
+p { color:var(--soft); }
+p + p { margin-top:calc(1.1*var(--u)); }
+b { color:var(--ink); font-weight:560; }
+
+/* -- a screen beside its words -- */
+.screen { display:grid; grid-template-columns:calc(21*var(--u)) 1fr; gap:calc(4*var(--u)); align-items:center; padding-right:calc(3*var(--u)); }
+.screen h2 { margin-bottom:calc(1.6*var(--u)); }
+.screen img { display:block; width:100%; border-radius:calc(1*var(--u)); box-shadow:0 0 0 1px var(--hair),0 calc(2*var(--u)) calc(6*var(--u)) #000a; }
+
+/* -- cover -- */
+.cover { background:#040507 url(images/cover.jpg) center/cover; }
+.cover .page { display:flex; flex-direction:column; justify-content:flex-end; }
+.cover p { margin-top:calc(1.6*var(--u)); font-size:calc(1.8*var(--u)); }
+
+/* -- who is in it -- */
+.who { display:grid; grid-template-rows:auto 1fr; }
+.crew { display:grid; grid-template-columns:repeat(4,1fr); align-items:start; align-self:center; gap:calc(3*var(--u)); }
+.crew > div { display:grid; justify-items:center; text-align:center; gap:calc(.5*var(--u)); }
+.crew .face { height:calc(15*var(--u)); display:flex; align-items:center; justify-content:center; margin-bottom:calc(1.4*var(--u)); }
+.crew img { height:calc(12*var(--u)); }
+.crew .planets img { height:calc(8*var(--u)); }
+.crew .planets img + img { margin-left:calc(-1.6*var(--u)); }
+.crew b { font-size:calc(1.8*var(--u)); }
+.crew p { max-width:calc(18*var(--u)); }
+.crew svg { height:calc(11*var(--u)); }
+
+/* -- the folder underneath, a project's folder, and the providers -- */
+.lists { display:grid; grid-template-columns:calc(26*var(--u)) 1fr; gap:calc(6*var(--u)); align-items:center; }
+.lists h2 { margin-bottom:calc(1.6*var(--u)); }
+.folders > div { display:grid; grid-template-columns:calc(23*var(--u)) 1fr; gap:calc(2*var(--u)); padding:calc(1.15*var(--u)) 0; border-top:1px solid var(--hair); }
+.folders > div:last-child { border-bottom:1px solid var(--hair); }
+.folders dt { font-size:calc(1.45*var(--u)); }
+.folders .own dt { color:var(--amber); }
+.brands { width:100%; border-collapse:collapse; text-align:left; }
+.brands th,.brands td { padding:calc(1.7*var(--u)) calc(2*var(--u)) calc(1.7*var(--u)) 0; border-top:1px solid var(--hair); vertical-align:baseline; }
+.brands tr:last-child > * { border-bottom:1px solid var(--hair); }
+.brands th { font-size:calc(1.8*var(--u)); font-weight:560; white-space:nowrap; }
+.brands td { color:var(--soft); }
+
+/* -- what an agent may do -- */
+.limits { display:grid; grid-template-columns:calc(24*var(--u)) 1fr; gap:calc(6*var(--u)); align-items:center; }
+.limits dl > div { display:grid; grid-template-columns:calc(11*var(--u)) 1fr; padding:calc(1.9*var(--u)) 0; border-top:1px solid var(--hair); }
+.limits dl > div:last-child { border-bottom:1px solid var(--hair); }
+dt { font-size:calc(1.8*var(--u)); font-weight:560; }
+dd { color:var(--soft); }
+
+/* -- how it runs -- */
+.runs { display:grid; grid-template-rows:auto 1fr; }
+.path { display:grid; grid-template-columns:1fr calc(14*var(--u)) 1fr calc(14*var(--u)) 1fr; align-items:start; align-self:center; }
+.path > div { text-align:center; }
+.path b { display:grid; place-items:center; width:calc(15*var(--u)); height:calc(15*var(--u)); margin:0 auto calc(1.8*var(--u)); border:1px solid #e8f2ff50; border-radius:50%; font-size:calc(1.8*var(--u)); }
+.path .host b { color:#080b12; background:#f3f7fc; }
+.path p { max-width:calc(18*var(--u)); margin:0 auto; }
+.path .link { margin-top:calc(7.5*var(--u)); padding-top:calc(.8*var(--u)); border-top:2px dotted #b8dcfc80; color:var(--soft); font-size:calc(1.15*var(--u)); }
+
+/* -- demo -- */
+.demo { display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:calc(2.4*var(--u)); }
+.demo img { height:calc(7*var(--u)); margin:0 calc(-.4*var(--u)); }
+.ways { display:grid; grid-template-columns:1fr 1fr; gap:calc(5*var(--u)); margin-top:calc(1.5*var(--u)); }
+.ways p { max-width:calc(30*var(--u)); margin:calc(1.4*var(--u)) auto 0; }
+code { font:400 calc(2*var(--u))/1 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--amber); }
+
+/* -- a phone held upright: words over pictures, pages as tall as they need -- */
+@media screen and (max-aspect-ratio:1/1) {
+  :root { --u:2.5vw; }
+  html { scroll-snap-type:none; }
+  section { min-height:0; }
+  .cover { min-height:100vh; background-position:58% center; }
+  .page { width:100%; height:auto; padding:calc(4*var(--u)) calc(2.4*var(--u)); }
+  .cover .page { min-height:100vh; }
+  .screen,.limits,.lists { grid-template-columns:minmax(0,1fr); gap:calc(2.4*var(--u)); padding-right:calc(2.4*var(--u)); }
+  .crew { grid-template-columns:1fr 1fr; margin-top:calc(2*var(--u)); }
+  .crew p { max-width:none; }
+  .path { grid-template-columns:minmax(0,1fr); justify-items:center; gap:calc(1.6*var(--u)); margin-top:calc(3*var(--u)); }
+  .path .link { width:auto; height:calc(8*var(--u)); margin:0; padding:0 0 0 calc(1.2*var(--u)); border-top:0; border-left:2px dotted #b8dcfc80; display:flex; align-items:center; transform:translateX(50%); }
+  .folders > div { grid-template-columns:calc(15*var(--u)) 1fr; }
+  .brands td:last-child { padding-right:0; }
+  .ways { grid-template-columns:minmax(0,1fr); }
+  code { font-size:calc(1.6*var(--u)); }
+}
+
+/* -- paper -- */
+@page { size:1600px 900px; margin:0; }
+@media print {
+  :root { --u:16px; }
+  html { scroll-snap-type:none; }
+  section { width:1600px; height:900px; min-height:0; break-after:page; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  section:last-of-type { break-after:auto; }
+  .screen img { box-shadow:0 0 0 1px var(--hair); }
+}
+</style>
+</head>
+<body>
+
+<section class="cover"><div class="page">
+  <h1>TAKAMA Aki</h1>
+  <p>A creative studio for one person and several AI agents</p>
+</div></section>
+
+<section><div class="page who">
+  <h2>Who works in it</h2>
+  <div class="crew">
+    <div><div class="face"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M78 42A30 30 0 1 1 53 20" fill="none" stroke="#f3f6fb" stroke-width="3" stroke-linecap="round"/><circle cx="73" cy="22" r="5" fill="#ffcc82"/></svg></div>
+      <b>You</b><p>Give direction, answer questions, approve what costs or matters</p></div>
+    <div><div class="face"><img src="images/astronaut-claude.png" alt=""></div>
+      <b>Main</b><p>Sees every project and passes goals to its lead</p></div>
+    <div><div class="face planets"><img src="images/planet-ocean.png" alt=""><img src="images/planet-dune.png" alt=""><img src="images/planet-lagoon.png" alt=""></div>
+      <b>A lead for each project</b><p>Plans the work, starts workers and reports</p></div>
+    <div><div class="face"><img src="images/astronaut-neutral.png" alt=""></div>
+      <b>Hotaru</b><p>A resident with a folder, tools and no task</p></div>
+  </div>
+</div></section>
+
+<section><div class="page lists">
+  <div><h2>TAKAMA OS</h2>
+    <p>One folder on your Mac holds all your data: the projects, the decisions and what matters now.</p>
+    <p>They are plain files that open in any editor. A provider receives what its own agents read.</p></div>
+  <dl class="folders">
+    <div><dt>AGENTS.md, SECURITY.md</dt><dd>The rules every agent gets</dd></div>
+    <div><dt>Operations</dt><dd>Priorities, who is working where, and personas</dd></div>
+    <div><dt>Projects</dt><dd>One folder for each project</dd></div>
+    <div><dt>Areas, Sources</dt><dd>Ongoing responsibilities and raw material</dd></div>
+    <div><dt>Knowledge, Decisions</dt><dd>What you have reviewed. Agents propose, you approve</dd></div>
+    <div><dt>Skills, Templates</dt><dd>Ways of working and note shapes, approved by you</dd></div>
+    <div class="own"><dt>Me, Journal, Inbox, Archive</dt><dd>Private. No agent in TAKAMA reads them</dd></div>
+  </dl>
+</div></section>
+
+<section><div class="page lists">
+  <div><h2>Several providers</h2>
+    <p>One project can mix agents from different companies. Each gets the same rules, project note and handoff.</p>
+    <p>A resting agent can move to another provider and keep its role, its access and its handoff.</p></div>
+  <table class="brands">
+    <tr><th>Claude</th><td>Anthropic, on your plan</td><td>Main, leads, workers, Hotaru</td></tr>
+    <tr><th>Codex</th><td>OpenAI, on your plan</td><td>Main, leads, workers, Hotaru</td></tr>
+    <tr><th>Gemini</th><td>Google, on your plan</td><td>Workers, once you switch it on</td></tr>
+    <tr><th>DeepSeek</th><td>Through Hermes, paid by use</td><td>Hotaru only</td></tr>
+  </table>
+</div></section>
+
+<section><div class="page screen">
+  <div><h2>Main</h2>
+    <p>One conversation, with the work of every project beside it.</p>
+    <p><b>Activity</b> lists what waits for you, what is in progress and what is completed. <b>Files</b> and <b>Canvas</b> are one press away.</p></div>
+  <img src="images/main.jpg" alt="Main's conversation with the projects' activity at the right">
+</div></section>
+
+<section><div class="page screen">
+  <div><h2>Main Group</h2>
+    <p>A group chat with Main and every project's lead.</p>
+    <p>Questions, results and ideas arrive as messages. A reply goes to the project it answers. <b>@</b> tags one project or all of them, and only those tagged read it.</p></div>
+  <img src="images/main-group.jpg" alt="A group chat: projects at the left, your answers at the right">
+</div></section>
+
+<section><div class="page screen">
+  <div><h2>Waiting for you</h2>
+    <p>Everything that needs you, one question at a time, with its project and the picture it is about.</p>
+    <p>The project that has waited longest comes first. An answer brings the next question.</p></div>
+  <img src="images/waiting-for-you.jpg" alt="One question with its picture and a field for the answer">
+</div></section>
+
+<section><div class="page screen">
+  <div><h2>Worlds</h2>
+    <p>Each project is a planet.</p>
+    <p>A new one can start as a film, an identity, research, a deck or an app, with a suggested crew and steps.</p></div>
+  <img src="images/worlds.jpg" alt="Three projects as planets">
+</div></section>
+
+<section><div class="page screen">
+  <div><h2>A project</h2>
+    <p>Every project has the same five parts: Overview, Artifacts, References, Files and Notes.</p>
+    <p>The <b>Overview</b> is a page you and the agents put together. It shows what waits for you, the latest pictures and who is working.</p></div>
+  <img src="images/overview.jpg" alt="A project's overview with its headline, questions, colors and latest pictures">
+</div></section>
+
+<section><div class="page screen">
+  <div><h2>Artifacts</h2>
+    <p>Everything made in the project, on one wall. Versions of the same picture stay together.</p>
+    <p>Open one to compare it, write on it or send a note about a spot in it.</p></div>
+  <img src="images/artifacts.jpg" alt="The shots and the poster of a film on a curved wall">
+</div></section>
+
+<section><div class="page screen">
+  <div><h2>References</h2>
+    <p>What the project looks at. Drop in pictures, films and documents, and the project's agents can use them.</p></div>
+  <img src="images/references.jpg" alt="Six reference pictures of a film">
+</div></section>
+
+<section><div class="page screen">
+  <div><h2>Conversation and canvas</h2>
+    <p>A project's lead writes beside a free canvas for pictures, documents, PDFs, diagrams and notes.</p>
+    <p>You and the agents place, move and edit things on the same canvas.</p></div>
+  <img src="images/project.jpg" alt="A project's canvas with its conversation at the right">
+</div></section>
+
+<section><div class="page screen">
+  <div><h2>Adds, asks, differs</h2>
+    <p>An agent's comment takes a position on the work and gives a reason.</p>
+    <p>A difference stays open until you settle it: agree, keep it as it is, or let both stand. <b>Try it</b> makes a copy of the canvas to compare.</p></div>
+  <img src="images/positions.jpg" alt="Two comments on a canvas, one that differs and one that adds">
+</div></section>
+
+<section><div class="page screen">
+  <div><h2>Open Studio</h2>
+    <p>One table where agents from every project share pieces, build on them and answer each other.</p>
+    <p>They can be asked to answer alone first, before they see what the others wrote.</p></div>
+  <img src="images/open-studio.jpg" alt="Pieces from two projects, joined by lines that show what grew from what">
+</div></section>
+
+<section><div class="page screen">
+  <div><h2>Hotaru</h2>
+    <p>An agent who chooses what to do. He reads, makes things and keeps them on his moon.</p>
+    <p>His energy is the real use of your plan. He can leave you a note, and you can leave him something to find.</p></div>
+  <img src="images/playground.jpg" alt="Hotaru on a cube of moon with the things he made">
+</div></section>
+
+<section><div class="page limits">
+  <h2>What an agent may do</h2>
+  <dl>
+    <div><dt>Read</dt><dd>A lead or a worker, its own project and the shared folders. Main, the rest of your home folder. Private folders are closed to every agent.</dd></div>
+    <div><dt>Write</dt><dd>Only the folders it was given. The Mac's sandbox, or a check before each edit, holds it to them.</dd></div>
+    <div><dt>Start</dt><dd>At most eight agents at once and four in a project. Six automatic starts an hour.</dd></div>
+    <div><dt>Spend</dt><dd>Leads and workers have no tool that reaches a paid service. Main is told to ask you first.</dd></div>
+  </dl>
+</div></section>
+
+<section><div class="page runs">
+  <h2>How it runs on your Mac</h2>
+  <div class="path">
+    <div><b>Page</b><p>Opens in your browser, from this Mac only</p></div>
+    <div class="link">what you see and say</div>
+    <div class="host"><b>TAKAMA</b><p>Keeps every conversation as a Markdown file in its project's folder</p></div>
+    <div class="link">messages, tools, limits</div>
+    <div><b>Agents</b><p>Command-line sessions from each provider</p></div>
+  </div>
+</div></section>
+
+<section><div class="page demo">
+  <div><img src="images/planet-ocean.png" alt=""><img src="images/planet-dune.png" alt=""><img src="images/planet-lagoon.png" alt=""></div>
+  <h2>Start</h2>
+  <div class="ways">
+    <div><code>python3 start.py</code><p>The demo. Three made-up projects and pretend agents, with no accounts.</p></div>
+    <div><code>python3 start.py --setup</code><p>A real studio. It makes your TAKAMA OS folder and asks before it installs anything.</p></div>
+  </div>
+</div></section>
+
+<script>
+// Arrow keys, Page Up and Down and Space go one page on or back.
+const pages=[...document.querySelectorAll('section')]
+addEventListener('keydown',event=>{
+  const step={ArrowRight:1,ArrowDown:1,PageDown:1,' ':event.shiftKey?-1:1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1}[event.key]
+  if(!step||event.metaKey||event.ctrlKey||event.altKey) return
+  event.preventDefault()
+  const now=pages.findIndex(page=>page.getBoundingClientRect().bottom>innerHeight/2)
+  pages[Math.max(0,Math.min(pages.length-1,now+step))].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
+})
+</script>
+</body>
+</html>

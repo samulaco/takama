@@ -1,0 +1,56 @@
+name: Something is wrong
+description: Report a problem with TAKAMA, its setup or its demo.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for trying TAKAMA. [If something is wrong](https://github.com/samulaco/takama/blob/main/docs/INSTALL.md#if-something-is-wrong) in the install guide has the usual messages and what to do about them.
+
+        **Everything you write here is public.** Leave out names, conversations, private files and keys, and the link that opens your studio, because it holds your studio's key.
+  - type: dropdown
+    id: part
+    attributes:
+      label: What were you running?
+      options:
+        - The demo
+        - Setup
+        - A real studio
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: What you expected, what you saw instead, and the exact words of any message.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do just before?
+      placeholder: |
+        1. Started the demo
+        2. Opened a project
+        3. Pressed ...
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: What TAKAMA finds on your Mac
+      description: In Terminal, in TAKAMA's folder, run `python3 start.py --check` and paste the list it prints. It shows your user folder as `~`. Read it before you post it.
+      render: text
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+      placeholder: Safari, Chrome, ...
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Before you post
+      options:
+        - label: I took out names, keys and anything private.
+          required: true

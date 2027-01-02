@@ -1,0 +1,19 @@
+/* -- what an agent may do (access.js) -- */
+.access {width:min(540px,calc(100vw - 24px))}
+.access .sheet-content,.access-card {grid-template-columns:minmax(0,1fr)}
+.access-card {padding:18px;border-radius:20px;border:1px solid var(--hair);background:#dce6ff08;gap:9px;overflow-wrap:anywhere}
+.access-card code {display:block;white-space:pre-wrap;font:12px/1.6 var(--mono);overflow-wrap:anywhere}
+.access-card p {white-space:pre-wrap;font-size:14px}
+.access-card .warning {color:var(--warn)}
+.access-card .ready {color:var(--ice)}
+.access-card summary {font-size:13px;cursor:pointer}
+.access-card label {font-size:13px}
+.access .line.wrap {flex-wrap:wrap}
+.access label.stack {gap:4px}
+.access textarea {width:100%;resize:vertical}
+.access [inert]{opacity:.65}
+@media(max-width:520px){
+  .access-card {padding:12px}
+  .access-card .pill {min-height:40px}
+  .access-card .primary {flex:1}
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>TAKAMA Aki</title>
+  <link rel="icon" href="assets/aki.svg">
+  <link rel="stylesheet" href="space.css">
+  <link rel="stylesheet" href="inspiration.css">
+  <link rel="stylesheet" href="playground.css">
+  <link rel="stylesheet" href="commons.css">
+  <link rel="stylesheet" href="hotaru.css">
+  <link rel="stylesheet" href="board.css">
+  <link rel="stylesheet" href="marks.css">
+  <link rel="stylesheet" href="notes.css">
+  <link rel="stylesheet" href="writer.css">
+  <link rel="stylesheet" href="picture.css">
+  <link rel="stylesheet" href="panel.css">
+  <link rel="stylesheet" href="draw.css">
+  <link rel="stylesheet" href="talk.css">
+  <link rel="stylesheet" href="group.css">
+  <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="canvas.css">
+  <link rel="stylesheet" href="overview.css">
+  <link rel="stylesheet" href="access.css">
+  <link rel="stylesheet" href="tools.css">
+  <script src="model.js" defer></script>
+  <script src="markdown.js" defer></script>
+  <script src="api.js" defer></script>
+  <script type="module" src="space.js"></script>
+</head>
+<body data-page="home" class="opening">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div id="air" aria-hidden="true"></div>
+  <header id="mast">
+    <button id="brand" aria-label="TAKAMA Aki home">
+      <!-- the opening (aki): a ring with a gap, and one small light passing through it -->
+      <svg viewBox="0 0 36 36" width="34" height="34" fill="none">
+        <path d="M28.88 12.93A12 12 0 1 1 21.11 6.41" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="27.96" cy="6.13" r="2.3" fill="#ffcc82"/>
+      </svg><span>TAKAMA AKI</span>
+    </button>
+    <nav id="nav" class="glass" aria-label="Places"></nav>
+    <div id="actions"></div>
+  </header>
+  <main id="stage"></main>
+  <dialog class="glass" id="sheet"></dialog>
+  <div id="toast" role="status"></div>
+  <noscript>Enable JavaScript to open TAKAMA.</noscript>
+</body>
+</html>

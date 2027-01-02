@@ -1,0 +1,80 @@
+{
+  "_note": "The roster. Edit this file to add a model, rename a label or change what a brand is good at; no code change needed. Claude and Codex list their models themselves and TAKAMA shows that list, so a new model needs no edit; the lists below show only when a brand does not answer. Any model name still works when typed in. A provider also needs an adapter in providers.py. cost is \"included\" (one of Robin's plans) or \"pay-per-use\"; kits are the names in kits.json this brand can carry. enabled false switches a brand off everywhere (not listed, not checked, no adapter, not offered in Graphs): set it to true, or delete the line, to bring it back. Whether a brand is installed and signed in is checked live when TAKAMA starts.",
+  "claude": {
+    "label": "Claude",
+    "default_model": "sonnet",
+    "cost": "included",
+    "strengths": ["writing and editing", "orchestration and planning", "critique with a clean context", "long documents"],
+    "kits": ["koma", "vault-skills"],
+    "models": [
+      {"id": "fable", "label": "Fable"},
+      {"id": "opus", "label": "Opus"},
+      {"id": "sonnet", "label": "Sonnet"},
+      {"id": "haiku", "label": "Haiku"}
+    ]
+  },
+  "codex": {
+    "label": "ChatGPT (Codex)",
+    "default_model": null,
+    "cost": "included",
+    "strengths": ["code", "image generation (built in)", "careful review"],
+    "kits": ["codex-images", "koma", "vault-skills"],
+    "models": []
+  },
+  "gemini": {
+    "label": "Gemini (agy)",
+    "enabled": false,
+    "default_model": "gemini-3.8-flash-medium",
+    "cost": "included",
+    "strengths": ["image generation (built in)", "fast, cheap drafts", "Claude models on Google's quota", "3D through Blender and Autodesk connectors, once set up"],
+    "kits": ["gemini-images", "vault-skills"],
+    "roles": ["worker"],
+    "models": [
+      {"id": "gemini-3.8-flash-high", "label": "Gemini 3.8 Flash (High)"},
+      {"id": "gemini-3.8-flash-medium", "label": "Gemini 3.8 Flash (Medium)"},
+      {"id": "gemini-3.8-flash-low", "label": "Gemini 3.8 Flash (Low)"},
+      {"id": "claude-sonnet-4-6", "label": "Claude Sonnet 4.6 (on Google)"},
+      {"id": "claude-opus-4-6-thinking", "label": "Claude Opus 4.6 (on Google)"}
+    ]
+  },
+  "hermes": {
+    "label": "Hermes",
+    "toolless_verified": true,
+    "_toolless_note": "Hermes runs only as a tool-less seat (text in, text out; providers.HermesCLI), capped at costs.HERMES_CALLS_PER_ROUND calls a round (or a seat's task) and costs.HERMES_CALLS_PER_DAY a day. Its only tool is a task list of its own, so it cannot open files or run commands. Set it to false to pause Hermes.",
+    "default_model": null,
+    "cost": "pay-per-use",
+    "strengths": ["supervised Main", "drafting assignments", "text critique"],
+    "kits": [],
+    "roles": ["main", "worker"],
+    "models": []
+  },
+  "hermes-hotaru": {
+    "label": "Hermes for Hotaru",
+    "default_model": "deepseek-flash",
+    "cost": "pay-per-use",
+    "note": "Paid by use, up to the amount a day you set. {service} reads Hotaru's folder and your conversation with him, and nothing else of yours.",
+    "_service_note": "Who runs the model. To use another service, change this block and the models below, then restart TAKAMA. `provider`, `key_name` and `url_name` are the names Hermes uses for it, and `profile` is the Hermes profile that holds the key; the key itself never goes in this file. The service must answer /chat/completions under `url`. `policy` is what you read before you choose it. `balance` works with DeepSeek only; leave it out for others. Prices are dollars for a million tokens, and a model without one is not offered. `cheaper` is optional: outside the hours in `except_utc`, and on weekends, the price is multiplied by `times`.",
+    "service": {
+      "name": "DeepSeek",
+      "provider": "deepseek",
+      "url": "https://api.deepseek.com",
+      "key_name": "DEEPSEEK_API_KEY",
+      "url_name": "DEEPSEEK_BASE_URL",
+      "profile": "aki-explorer",
+      "policy": "Its policy lets it keep what it reads in China and train on it unless you opt out.",
+      "balance": "https://api.deepseek.com/user/balance"
+    },
+    "strengths": ["Hotaru, reading only his own folder"],
+    "kits": [],
+    "roles": ["resident"],
+    "models": [
+      {
+        "id": "deepseek-flash",
+        "label": "DeepSeek Flash",
+        "context": 200000,
+        "price": {"input": 0.30, "cached": 0.006, "output": 1.20},
+        "cheaper": {"times": 0.5, "except_utc": [[1, 4], [6, 10]], "weekends": true}
+      }
+    ]
+  }
+}

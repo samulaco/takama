@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- The app icon from 64 pixels up, on the Mac icon grid: an 824 tile in 1024. app_icon.js puts it on the launcher. -->
+  <defs>
+    <radialGradient id="sky" cx=".3" cy=".1" r="1">
+      <stop stop-color="#1c2a44"/>
+      <stop offset=".6" stop-color="#0b1222"/>
+      <stop offset="1" stop-color="#05080f"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2=".7" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#b8dcfc"/>
+    </linearGradient>
+  </defs>
+  <rect x="102" y="102" width="820" height="820" rx="184" fill="url(#sky)" stroke="#2a3a58" stroke-width="4"/>
+  <!-- the opening (aki): a ring with a gap, and one small light passing through it -->
+  <g transform="translate(512 522) scale(.88) translate(-512 -512)">
+    <path d="M783.9 385.2A300 300 0 1 1 589.6 222.2" fill="none" stroke="url(#ring)" stroke-width="62" stroke-linecap="round"/>
+    <circle cx="762.7" cy="213.2" r="66" fill="#ffcc82"/>
+  </g>
+</svg>

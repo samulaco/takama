@@ -1,0 +1,90 @@
+/* -- diagrams (diagram.js) -- */
+.drawn-diagram { width:100%; height:100%; display:block; }
+.drawn-diagram .item-box { fill:#141b26; stroke:#e8f2ff3d; stroke-width:1.2; transition:stroke .15s; }
+.drawn-diagram text { fill:var(--ink); font:560 14px var(--font); text-anchor:middle; }
+.drawn-diagram .line-words { fill:var(--soft); font-weight:400; font-size:12.5px; }
+.is-start .item-box { fill:#1d2a3a; stroke:#b8dcfc80; }
+.is-choice .item-box { fill:#1b1f2e; stroke:#c9c4f280; }
+.is-result .item-box { fill:var(--lit); stroke:none; } .is-result text { fill:var(--on-lit); } .is-result .line-words { fill:#3d4654; }
+.is-needs .item-box { fill:var(--ice); stroke:none; } .is-needs text { fill:var(--on-lit); } .is-needs .line-words { fill:#23384c; }
+.drawn-diagram .way { fill:none; stroke:#8fa1b8; stroke-width:1.5; }
+.drawn-diagram .tip { fill:none; stroke:#8fa1b8; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
+.drawn-diagram .way-words { fill:#c4cfdd; font-weight:400; font-size:12.5px; paint-order:stroke; stroke:#07090d; stroke-width:5px; stroke-linejoin:round; }
+.drawn-diagram .spot { cursor:pointer; outline:none; }
+.drawn-diagram .spot text { pointer-events:none; }
+.drawn-diagram .spot:hover .item-box,.diagram-reader .spot.current .item-box { stroke:#b9dafa; stroke-width:2; }
+.diagram-reader .spot:is(.is-result,.is-needs).current .item-box { stroke:#6fb2ee; stroke-width:3; }
+.drawn-diagram .spot:focus-visible .item-box { stroke:#fff; stroke-width:3; }
+.diagram-reader .connected .way { stroke:#d4edff; stroke-width:2.1; }
+.diagram-preview { position:relative; height:100%; min-height:0; }
+.diagram-preview .diagram-expand { position:absolute; right:6px; bottom:6px; z-index:1; background:#10151ded; opacity:0; transition:opacity .15s; }
+.diagram-preview:is(:hover,:focus-within) .diagram-expand { opacity:1; }
+@media (hover:none) { .diagram-preview .diagram-expand { opacity:1; } }
+.md-diagram { margin:10px 0; }
+.md-diagram .drawn-diagram { height:auto; max-width:100%; }
+dialog.diagram-reader {
+  width:min(1080px,calc(100vw - 24px)); height:min(820px,calc(100dvh - 24px));
+  max-width:none; max-height:none; margin:auto; padding:0;
+  border:1px solid var(--hair); border-radius:16px; background:#0b0f16; color:var(--ink);
+}
+dialog.diagram-reader[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
+.diagram-reader::backdrop { background:#000b; }
+.diagram-reader > .line {
+  padding:10px 12px; flex-wrap:wrap; border-bottom:1px solid var(--hair);
+}
+.diagram-reader h2 { min-width:0; font-size:1rem; font-weight:600; overflow-wrap:anywhere; }
+.diagram-stage { min-width:0; min-height:0; overflow:auto; overscroll-behavior:contain; background:#080b11; }
+.diagram-stage .drawn-diagram { min-width:0; min-height:0; }
+.diagram-zoom { display:flex; flex-wrap:wrap; gap:4px; }
+.diagram-footer { display:grid; gap:8px; min-width:0; padding:10px 12px; border-top:1px solid var(--hair); }
+.diagram-footer > .line { flex-wrap:wrap; }
+.diagram-summary { max-height:25dvh; overflow:auto; overflow-wrap:anywhere; padding-right:4px; }
+.diagram-summary p { margin:3px 0; white-space:pre-wrap; }
+.diagram-relations { margin:4px 0 0; padding-left:1.2em; color:var(--soft); font-size:.875rem; }
+.diagram-relations:empty { display:none; }
+
+/* -- slides, charts and 3D scenes (draw.js) -- */
+.slides { height:100%; display:flex; flex-direction:column; outline-offset:-2px; }
+.slides > .line { flex:none; padding:8px 10px; }
+.slide-view { flex:1; min-height:0; overflow:hidden; container-type:size; }
+.slide { height:100%; display:grid; gap:4cqw; padding:6cqw; align-items:center; animation:gather .5s var(--ease) backwards; }
+.slide.full { padding:0; }
+.slide.both { grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); padding:4cqw; }
+.slide .thumb { width:100%; height:100%; min-height:0; object-fit:contain; border-radius:8px; }
+.slide.full .thumb { border-radius:0; }
+.slide h3 { font-size:clamp(15px,6cqw,84px); line-height:1.08; letter-spacing:-.025em; font-weight:540; text-wrap:balance; }
+.slide p { font-size:clamp(12px,2.9cqw,36px); line-height:1.42; color:#d4dce8; margin-top:.8em; white-space:pre-wrap; }
+.slide.both h3 { font-size:clamp(14px,4.4cqw,60px); } .slide.both p { font-size:clamp(11px,2.2cqw,27px); }
+.slide-words { min-width:0; overflow:hidden; max-height:100%; }
+.slide-file {
+  display:grid; place-items:center; height:100%; border:1px solid var(--hair); border-radius:12px; color:var(--soft);
+  overflow-wrap:anywhere; padding:12px;
+}
+@container (max-aspect-ratio:1/1) { .slide.both { grid-template-columns:none; grid-template-rows:minmax(0,1.3fr) auto; } }
+dialog.present { width:100vw; height:100dvh; max-width:none; max-height:none; padding:0; border:0; border-radius:0; background:#040507; display:flex; }
+dialog.present > .icon-only { position:absolute; right:16px; top:16px; background:#0b0f16b0; }
+
+.drawn-chart { position:relative; margin:0; height:100%; padding:14px 14px 10px; display:flex; flex-direction:column; gap:8px; }
+.chart-key { display:flex; flex-wrap:wrap; gap:4px 16px; padding-right:34px; color:#d4dce8; font-size:13px; }
+.chart-key span,.chart-tip span { display:flex; align-items:center; gap:7px; }
+.drawn-chart i { width:9px; height:9px; border-radius:3px; flex:none; }
+.chart-plot { position:relative; flex:1; min-height:0; overflow:hidden; } .chart-plot svg { position:absolute; inset:0; } .chart-plot svg { display:block; }
+.drawn-chart .grid { stroke:var(--white-8); } .drawn-chart .axis { stroke:#ffffff4d; } .drawn-chart .guide { stroke:#ffffff66; }
+.drawn-chart .tick { fill:var(--soft); font-size:11.5px; text-anchor:middle; font-variant-numeric:tabular-nums; } .drawn-chart .end { text-anchor:end; }
+.drawn-chart .trace { fill:none; stroke-width:2; stroke-linejoin:round; stroke-linecap:round; } .drawn-chart .dot { stroke:#0c0f15; stroke-width:2; }
+.chart-tip {
+  position:absolute; top:34px; display:grid; gap:3px; padding:8px 11px; border-radius:11px; background:#0b0f16f2;
+  border:1px solid var(--hair); font-size:12.5px; pointer-events:none; white-space:nowrap; z-index:1;
+}
+.chart-flip { position:absolute; right:8px; top:6px; opacity:.5; } .chart-flip:is(:hover,:focus-visible,[aria-pressed=true]) { opacity:1; }
+.chart-table { width:100%; border-collapse:collapse; font-size:13px; display:block; overflow:auto; flex:1; } .chart-table[hidden] { display:none; }
+.chart-table :is(th,td) { padding:5px 12px 5px 0; text-align:left; font-weight:450; border-bottom:1px solid var(--hair); font-variant-numeric:tabular-nums; }
+
+.drawn-scene { display:block; width:100%; height:100%; cursor:grab; touch-action:none; border-radius:16px; } .drawn-scene:active { cursor:grabbing; }
+
+.tb-item.drawn:not(:hover,:focus-within,.tb-picked) {
+  background:none; border-color:transparent; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none;
+}
+.tb-item.drawn > .tb-title { transition:opacity .25s; border-bottom-color:transparent; }
+.tb-item.drawn:not(:hover,:focus-within,.tb-picked) > .tb-title > :not(span) { opacity:0; }
+@media (prefers-reduced-motion:reduce) { .slide { animation:none; } }

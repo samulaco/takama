@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TAKAMA Terminals</title>
+  <link rel="icon" href="assets/takama-mark.png">
+  <link rel="stylesheet" href="vendor/xterm/xterm.css">
+  <link rel="stylesheet" href="term.css">
+</head>
+<body>
+  <header class="tbar">
+    <a class="brand" href="space.html"><img src="assets/takama-mark.png" alt="" width="24" height="24"><span>TAKAMA</span></a>
+    <span class="tbar-title">Terminals</span>
+    <span class="grow"></span>
+    <span class="tbar-note" id="conn" role="status" aria-live="polite"></span>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Agents"></nav>
+
+  <section class="strip" id="strip" hidden>
+    <span class="strip-name" id="strip-name"></span>
+    <span class="chip" id="strip-state"></span>
+    <span class="strip-msg" id="strip-msg"></span>
+    <span class="grow"></span>
+    <button type="button" class="btn small" id="takeover" hidden>Type here</button>
+    <button type="button" class="btn small" id="detach">Detach</button>
+    <button type="button" class="btn small danger" id="stop">Stop agent</button>
+  </section>
+
+  <main class="screen" id="screen">
+    <p class="empty" id="empty">Pick an agent above to open its terminal. Closing this page or pressing Detach never stops the agent.</p>
+  </main>
+
+  <script src="vendor/xterm/xterm.js"></script>
+  <script src="vendor/xterm/addon-fit.js"></script>
+  <script src="term.js"></script>
+</body>
+</html>

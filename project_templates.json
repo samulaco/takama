@@ -1,0 +1,69 @@
+{
+  "about": "Starting points for a new project. Each sets folders to use (made only when something goes in them), a starting crew the lead proposes when a step needs it, and a recipe of steps. Edit this file to change them; owner_api.create_project reads it.",
+  "templates": [
+    {
+      "id": "film",
+      "label": "Film or video",
+      "line": "A short, a music video, a reel",
+      "folders": ["Input/References", "Input/Script", "WIP/Takes", "Final"],
+      "crew": [
+        {"name": "writer", "does": "script, voice-over and titles"},
+        {"name": "visual director", "does": "look, boards and shot prompts"},
+        {"name": "editor", "does": "cut, timing and sound"}
+      ],
+      "recipe": ["Brief", "References", "Board", "Takes", "Crit", "Pick", "Cut"]
+    },
+    {
+      "id": "identity",
+      "label": "Visual identity or design system",
+      "line": "A brand, a type and colour system, a component kit",
+      "folders": ["Input/References", "WIP/Directions", "Final"],
+      "crew": [
+        {"name": "designer", "does": "directions, then the chosen one in detail"},
+        {"name": "critic", "does": "an independent read of each direction"}
+      ],
+      "recipe": ["Brief", "Separate directions", "Crit", "Pick", "Refine"]
+    },
+    {
+      "id": "research",
+      "label": "Research",
+      "line": "A question to answer with sources",
+      "folders": ["Input/Sources", "WIP/Notes", "Final"],
+      "crew": [
+        {"name": "researcher A", "does": "one independent take on the question"},
+        {"name": "researcher B", "does": "a second independent take"}
+      ],
+      "recipe": ["Question", "Separate takes", "Synthesis that keeps the disagreements"]
+    },
+    {
+      "id": "deck",
+      "label": "Presentation or deck",
+      "line": "A talk, a pitch, a client deck",
+      "folders": ["Input/References", "WIP/Drafts", "Final"],
+      "crew": [
+        {"name": "writer", "does": "the outline and the words"},
+        {"name": "designer", "does": "the slides"}
+      ],
+      "recipe": ["Outline", "Draft", "Crit", "Final"]
+    },
+    {
+      "id": "app",
+      "label": "App or prototype",
+      "line": "Something people click through",
+      "folders": ["Input/References", "CODE", "WIP", "Final"],
+      "crew": [
+        {"name": "builder", "does": "the prototype"},
+        {"name": "tester", "does": "tries it and reports what breaks"}
+      ],
+      "recipe": ["Brief", "Plan", "Build", "Test", "Crit"]
+    },
+    {
+      "id": "blank",
+      "label": "Blank",
+      "line": "Just the project note",
+      "folders": [],
+      "crew": [],
+      "recipe": []
+    }
+  ]
+}

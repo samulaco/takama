@@ -1,0 +1,84 @@
+/* -- Main: its conversation in the middle, the panel beside it (main-panel.js) -- */
+.with-main { --side:min(400px,38%); --mid:50%; }
+.with-main.on-canvas { --side:min(62%,calc(100% - 424px)); }
+.main-side {
+  position:absolute; z-index:2; right:0; top:66px; bottom:0; width:var(--side); display:flex; flex-direction:column;
+  padding:8px 16px 0; border-left:1px solid var(--hair);
+}
+.main-head { display:grid; justify-items:center; flex:none; padding-bottom:10px; }
+.main-who { padding:0; border:0; border-radius:50%; background:none; line-height:0; }
+.main-who .main-face { width:84px; height:84px; object-fit:contain; transition:transform .3s var(--ease); }
+.main-who:hover .main-face { transform:translateY(-2px); }
+.main-head h1 { margin:4px 0 12px; font-size:25px; font-weight:600; letter-spacing:-.02em; }
+.main-tabs { display:flex; gap:4px; }
+.main-tabs .tab { color:var(--soft); }
+.main-tabs .tab[aria-selected=true] { background:var(--white-14); color:var(--ink); }
+.main-tabs .unread::after { content:""; width:7px; height:7px; border-radius:50%; background:var(--ice); }
+.main-tools { min-width:0; gap:10px; }
+.main-tools .permission { padding:0; border:0; }
+.main-tools .switch { width:auto; gap:10px; }
+.on-canvas .main-head { grid-template-columns:auto auto 1fr auto; align-items:center; gap:10px; padding:0 4px 6px; }
+.on-canvas .main-who .main-face { width:34px; height:34px; }
+.on-canvas .main-head h1 { margin:0; font-size:17px; }
+.on-canvas .main-tabs { justify-self:start; }
+.main-side > .shelf { flex:1; }
+
+/* what the projects are doing */
+.jobs { flex:1; min-height:0; overflow:auto; padding-bottom:24px; scrollbar-width:thin; }
+.jobs > .muted { padding:14px 12px; text-align:center; }
+.jobs h2 { margin:16px 12px 5px; font-size:13.5px; font-weight:450; color:var(--soft); }
+.job { border-radius:16px; }
+.job:hover,.job.open { background:var(--white-6); }
+.job-line {
+  display:grid; grid-template-columns:24px minmax(0,1fr); gap:1px 13px; width:100%; padding:9px 12px; border:0; border-radius:16px;
+  background:none; text-align:left;
+}
+.job-line > img { grid-row:span 2; width:24px; height:24px; margin:1px 0 0; object-fit:contain; }
+.job-line > :is(span,small) { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.job-line > span { font-size:14.5px; font-weight:520; }
+.job-line > small { color:var(--soft); font-size:13.5px; }
+.job.open .job-line > :is(span,small) { white-space:normal; overflow-wrap:anywhere; }
+.job.waits small { color:var(--ice); }
+.job.done img { opacity:.45; filter:grayscale(.6) !important; } .job.done .job-line > span { color:#ccd3dd; }
+.job-more { display:grid; gap:8px; padding:0 12px 12px 49px; }
+.job-more .line { flex-wrap:wrap; gap:6px; }
+.job-more .pill:not(.primary) { border-color:var(--hair); }
+.job-more .pill { max-width:100%; } .job-more .pill > span { overflow:hidden; text-overflow:ellipsis; }
+.jobs-more { margin-left:40px; padding:4px 9px; border:0; border-radius:10px; background:none; color:var(--soft); font-size:13px; }
+.jobs-more:hover { background:var(--white-7); }
+
+/* Main's canvas, under the panel's tabs */
+.main-board {
+  --mid:50%; --dock:0px; position:absolute; z-index:2; right:14px; top:124px; bottom:14px; width:calc(min(62%,100% - 424px) - 28px);
+  border-radius:20px; overflow:hidden;
+}
+:not(.on-canvas) > .main-board { visibility:hidden; }
+.main-board .sheets { top:10px; max-width:70%; } .main-board .sheets:not(:has(> :not([hidden]))) { display:none; }
+.main-board .edits { top:12px; right:12px; }
+.with-main > .peek { left:auto; right:calc(var(--side) + 14px); }
+
+/* the conversation */
+.with-main .entry.mine { background:#2c4868; color:#f1f5fa; }
+.with-main .entry.mine :is(a,.file-link) { color:var(--ice); } .with-main .mine .file-chip { border-color:var(--hair); }
+@media (min-width:900px) {
+  .with-main > .dock {
+    left:84px; right:var(--side); top:66px; bottom:0; width:auto; border:0; border-radius:0; background:none; box-shadow:none; backdrop-filter:none;
+  }
+  .with-main > .rail:not(.folded) ~ .dock { left:316px; }
+  .with-main .dock > .dock-head { padding-inline:max(18px,calc(50% - 322px)); }
+  .with-main .dock-head > :is(.dock-lead,.dock-name) { display:none; }
+  .with-main .dock .chat-log { padding-inline:max(28px,calc(50% - 312px)); }
+  .with-main .dock .composer { padding:4px max(18px,calc(50% - 322px)) 22px; }
+  .with-main .dock .chat-status { padding-inline:max(28px,calc(50% - 312px)); }
+}
+@media (max-width:899px) {
+  .with-main,.with-main.on-canvas { --side:100%; }
+  .main-side { border:0; top:66px; }
+  .main-board { left:10px; right:10px; width:auto; bottom:10px; }
+  .on-canvas .main-head { padding-left:50px; } .on-canvas .main-head h1,.on-canvas .main-who { display:none; }
+  .on-canvas .main-head { grid-template-columns:1fr auto; }
+  .main-tools .switch .muted { display:none; }
+  .with-main > .peek { right:12px; }
+  .with-main:not(.on-canvas) > .dock-open { bottom:16px; right:50%; translate:50%; } .with-main .jobs { padding-bottom:76px; }
+}
+@media (max-width:640px) { .main-side { top:102px; } .main-board { top:160px; } }
